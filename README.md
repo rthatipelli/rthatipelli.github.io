@@ -1,1 +1,0 @@
-# rthatipelli.github.io
