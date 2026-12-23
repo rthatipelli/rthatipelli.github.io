@@ -9,6 +9,7 @@
 <meta property="og:description" content="Insurance platforms · Azure modernization · Architecture clarity tools">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://heytrc.com/">
+<meta property="og:image" content="https://heytrc.com/profile.jpg">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#050405;--panel:rgba(255,255,255,.045);--line:rgba(255,255,255,.13);--text:#f7f4f2;--muted:#c9c2c0;--dim:#9a9290;--red:#c1122f;--red2:#8f0d24;--rose:#ff4d6d}
@@ -22,7 +23,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
  background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.4px);background-size:26px 26px;
  mask-image:radial-gradient(560px 380px at 88% 12%,#000 0%,transparent 72%)}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1460px;margin:0 auto;padding:0 54px;position:relative;z-index:1}
+.wrap{max-width:1460px;margin:0 auto;padding:0 clamp(20px,4vw,54px);position:relative;z-index:1;width:100%}
 /* NAV — concept A */
 nav{border-bottom:1px solid rgba(255,255,255,.08);position:relative;z-index:5}
 .nav-in{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:24px 0}
@@ -34,11 +35,11 @@ nav{border-bottom:1px solid rgba(255,255,255,.08);position:relative;z-index:5}
 .nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;background:var(--red);border-radius:2px}
 .connect{border:1.5px solid rgba(255,255,255,.75);border-radius:999px;padding:13px 24px;font-weight:700;font-size:16px;white-space:nowrap}
 /* HERO — concept A: text left, arch photo right, floating glass cards */
-.hero{display:grid;grid-template-columns:46% 54%;gap:24px;padding:58px 0 34px;align-items:start}
-.badge{display:inline-flex;align-items:center;gap:11px;border:1px solid rgba(255,77,109,.5);background:rgba(193,18,47,.10);
+.hero{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:clamp(20px,3vw,44px);padding:58px clamp(20px,4vw,54px) 34px;align-items:start}.hero>*{min-width:0}
+.badge{display:inline-flex;align-items:center;gap:11px;max-width:100%;flex-wrap:wrap;border:1px solid rgba(255,77,109,.5);background:rgba(193,18,47,.10);
  border-radius:999px;padding:10px 20px;font-size:13.5px;font-weight:800;letter-spacing:.22em}
 .badge i{width:9px;height:9px;border-radius:50%;background:var(--rose);box-shadow:0 0 14px var(--rose)}
-h1{font-size:clamp(58px,6.2vw,98px);line-height:1.04;letter-spacing:-.035em;font-weight:950;margin-top:34px}
+h1{font-size:clamp(42px,6vw,92px);overflow-wrap:break-word;line-height:1.04;letter-spacing:-.035em;font-weight:950;margin-top:34px}
 h1 .azure{background:linear-gradient(180deg,#e01a3c,#8f0d24);-webkit-background-clip:text;background-clip:text;color:transparent}
 .rule{width:64px;height:2px;background:var(--red);margin:34px 0 30px}
 .lede{font-size:clamp(20px,1.65vw,26px);line-height:1.5;color:#f1ebe9;max-width:560px;font-weight:520}
@@ -58,20 +59,20 @@ h1 .azure{background:linear-gradient(180deg,#e01a3c,#8f0d24);-webkit-background-
 .trusted-row .az{color:#3aa0ff;font-weight:950;font-size:24px}
 .trusted-row .cs{background:#7b2ff7;color:#fff;border-radius:50%;width:34px;height:34px;display:inline-grid;place-items:center;font-size:14px;font-weight:900;vertical-align:-9px;margin-right:8px}
 /* photo arch */
-.photo-zone{position:relative;padding-left:56px}
-.photo-zone::before{content:"";position:absolute;inset:6% -4% 2% 16%;border:1px solid rgba(255,77,109,.22);border-radius:50%;transform:rotate(-8deg);pointer-events:none}
-.photo-zone::after{content:"";position:absolute;inset:14% -8% -2% 24%;border:1px solid rgba(255,77,109,.14);border-radius:50%;transform:rotate(-8deg);pointer-events:none}
+.photo-zone{position:relative;padding-left:clamp(0px,3vw,48px);min-width:0}
+.photo-zone::before{content:"";position:absolute;inset:6% 0 2% 16%;border:1px solid rgba(255,77,109,.22);border-radius:50%;transform:rotate(-8deg);pointer-events:none}
+.photo-zone::after{content:"";position:absolute;inset:14% 0 -2% 24%;border:1px solid rgba(255,77,109,.14);border-radius:50%;transform:rotate(-8deg);pointer-events:none}
 .arch{position:relative;border-radius:330px 330px 30px 30px;overflow:hidden;border:1px solid rgba(255,120,140,.35);
  box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 90px rgba(193,18,47,.28);background:#16090c}
-.arch img{width:100%;height:780px;object-fit:cover;object-position:center 16%;display:block}
+.arch img{width:100%;height:min(780px,72vw);min-height:420px;object-fit:cover;object-position:center 16%;display:block}
 .float{position:absolute;z-index:3;background:rgba(24,16,19,.72);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.20);
  border-radius:20px;padding:20px 22px;box-shadow:0 24px 50px rgba(0,0,0,.5);min-width:212px}
 .float .tile{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-weight:950;font-size:19px;margin-bottom:13px;color:#fff}
 .float h3{font-size:19px;letter-spacing:-.01em}
 .float p{color:var(--muted);font-size:14.5px;margin-top:3px}
-.f-azure{left:0;top:86px}.f-azure .tile{background:linear-gradient(145deg,#123a5c,#0b2239);color:#4db2ff;font-size:26px}
-.f-dotnet{left:-8px;bottom:96px}.f-dotnet .tile{background:linear-gradient(145deg,#7b2ff7,#4c1d95);font-size:15px}
-.f-lead{right:-14px;bottom:150px}.f-lead .tile{background:transparent;font-size:34px;margin-bottom:6px}
+.f-azure{left:6px;top:86px}.f-azure .tile{background:linear-gradient(145deg,#123a5c,#0b2239);color:#4db2ff;font-size:26px}
+.f-dotnet{left:6px;bottom:96px}.f-dotnet .tile{background:linear-gradient(145deg,#7b2ff7,#4c1d95);font-size:15px}
+.f-lead{right:10px;bottom:150px}.f-lead .tile{background:transparent;font-size:34px;margin-bottom:6px}
 /* EXPERTISE — concept A 6 cards */
 section{padding:56px 0}
 .kicker{color:var(--rose);font-weight:850;letter-spacing:.24em;text-transform:uppercase;font-size:14px}
@@ -103,25 +104,64 @@ h2{font-size:clamp(32px,3vw,44px);letter-spacing:-.025em;font-weight:900;line-he
 footer{border-top:1px solid rgba(255,255,255,.09);padding:34px 0 46px;color:var(--dim);font-size:14.5px}
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .foot a{color:var(--muted);font-weight:700}
-@media(max-width:1100px){.cards{grid-template-columns:repeat(3,1fr)}.nav-links{display:none}}
-@media(max-width:860px){
- .wrap{padding:0 22px}.hero{grid-template-columns:1fr;padding-top:40px}
- .photo-zone{padding-left:0;margin-top:18px}.arch img{height:560px}
- .f-azure{left:8px;top:56px}.f-dotnet{left:8px;bottom:70px}.f-lead{right:8px;bottom:120px}
- .cards,.grid2,.grid3{grid-template-columns:1fr}
- .stats{grid-template-columns:1fr 1fr 1fr}.stat b{font-size:30px}
+@media(max-width:1100px){.cards{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){
+ .hero{grid-template-columns:minmax(0,1fr);padding-top:36px}
+ .photo-zone{padding-left:0;margin-top:8px;max-width:560px;width:100%;margin-inline:auto}
+ .arch img{height:auto;aspect-ratio:4/4.6;min-height:0}
+ .float{min-width:0;padding:13px 15px;border-radius:16px}
+ .float .tile{width:38px;height:38px;border-radius:11px;font-size:14px;margin-bottom:8px}
+ .float h3{font-size:15px}.float p{font-size:12.5px}
+ .f-azure{left:10px;top:64px}.f-dotnet{left:10px;bottom:18px}.f-lead{right:10px;bottom:18px}
+ .f-lead .tile{font-size:24px}
+ .grid2,.grid3{grid-template-columns:1fr}
  .logo{font-size:30px}.connect{padding:10px 16px;font-size:14px}
+ .badge{font-size:11.5px;letter-spacing:.14em;padding:9px 14px}
+ .cta .btn{padding:15px 20px;font-size:15px}
+ .trusted-row{gap:18px 26px}
 }
+@media(max-width:640px){
+ .cards{grid-template-columns:repeat(2,1fr);gap:12px}
+ .card{padding:24px 10px 20px}.card .tile{width:56px;height:56px;margin-bottom:14px}
+ .card h3{font-size:16px}.card p{font-size:13px}
+ .stats{grid-template-columns:1fr 1fr 1fr;gap:10px}.stat{padding-right:6px}
+ .stat+.stat{padding-left:12px}.stat b{font-size:28px}.stat span{font-size:12.5px}
+ .sec-row{flex-wrap:wrap}.view-all{white-space:normal}
+ section{padding:40px 0}.panel{padding:22px}
+ .nav-in{gap:14px;padding:18px 0}
+}
+@media(max-width:380px){
+ .cards{grid-template-columns:1fr}
+ .stats{grid-template-columns:1fr 1fr}
+ .float p{display:none}
+ h1{font-size:40px}
+}
+
+/* QA fixes Dec23: tap targets, focus, mobile nav */
+a:focus-visible{outline:3px solid var(--rose);outline-offset:3px;border-radius:6px}
+.nav-links a{padding:12px 2px}
+.view-all{padding:12px 0}
+.more{padding:10px 0}
+.foot a{display:inline-block;padding:10px 2px}
+a.panel{transition:border-color .2s,transform .2s}
+a.panel:hover{border-color:rgba(255,77,109,.55);transform:translateY(-2px)}
+.btn:hover,.connect:hover{filter:brightness(1.12)}
+@media(max-width:1100px){
+ .nav-in{flex-wrap:wrap;row-gap:6px}
+ .nav-links{display:flex;order:3;width:100%;gap:26px;overflow-x:auto;white-space:nowrap;padding-bottom:4px;scrollbar-width:none}
+ .nav-links::-webkit-scrollbar{display:none}
+}
+@media(max-width:900px){.connect{padding:12px 18px}}
 </style>
 </head>
 <body>
-<nav><div class="wrap nav-in">
-  <a class="logo" href="#top">hey<b>trc</b><span>.com</span></a>
+<nav aria-label="Primary"><div class="wrap nav-in">
+  <a class="logo" href="#top" aria-label="heytrc.com home">hey<b>trc</b><span>.com</span></a>
   <div class="nav-links">
     <a class="active" href="#top">Home</a><a href="#about">About</a><a href="#expertise">Expertise</a>
     <a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
   </div>
-  <a class="connect" href="https://www.linkedin.com/in/rajtrc/">Let&rsquo;s Connect &#8599;</a>
+  <a class="connect" href="https://www.linkedin.com/in/rajtrc/" target="_blank" rel="noopener noreferrer">Let&rsquo;s Connect &#8599;</a>
 </div></nav>
 
 <header class="hero wrap" id="top">
@@ -183,12 +223,12 @@ footer{border-top:1px solid rgba(255,255,255,.09);padding:34px 0 46px;color:var(
 
   <section id="projects">
     <span class="kicker">Tools Hub &middot; Building in Public</span>
-    <div class="sec-row"><h2>Tools for architecture clarity.</h2><a class="view-all" href="https://tools.heytrc.com/">tools.heytrc.com &nbsp;&rarr;</a></div>
+    <div class="sec-row"><h2>Tools for architecture clarity.</h2><a class="view-all" href="https://tools.heytrc.com/" target="_blank" rel="noopener noreferrer">tools.heytrc.com &nbsp;&rarr;</a></div>
     <div class="grid2">
-      <article class="panel"><h3>Azure Diagram Generator</h3><p>Paste Bicep, get a diagram — visual <b>SVG architecture diagram</b> with Mermaid export, plus cost and security flags.</p><span class="tag">Live</span><br><a class="more" href="https://tools.heytrc.com/">Try it live &rarr;</a></article>
-      <article class="panel"><h3>.NET Modernization Scanner</h3><p>Point it at a legacy .NET solution and get a <b>readiness score</b> with the blockers that matter, in console, Markdown, and JSON reports.</p><span class="tag">Shipping next</span><br><a class="more" href="https://github.com/rthatipelli">Follow on GitHub &rarr;</a></article>
-      <article class="panel"><h3>Azure ADR Copilot</h3><p>Architecture decisions, written down properly — options, trade-offs and the &ldquo;why&rdquo;, scored and recorded in minutes.</p><span class="tag">In the lab</span><br><a class="more" href="https://github.com/rthatipelli">Follow on GitHub &rarr;</a></article>
-      <article class="panel"><h3>Azure WAF Scorecard</h3><p>A Well-Architected Framework scorecard for real systems — reliability, security, cost and operations, scored plainly.</p><span class="tag">Planned</span><br><a class="more" href="https://tools.heytrc.com/">Tools hub &rarr;</a></article>
+      <article class="panel"><h3>Azure Diagram Generator</h3><p>Paste Bicep, get a diagram — visual <b>SVG architecture diagram</b> with Mermaid export, plus cost and security flags.</p><span class="tag">Live</span><br><a class="more" href="https://tools.heytrc.com/" target="_blank" rel="noopener noreferrer">Try it live &rarr;</a></article>
+      <article class="panel"><h3>.NET Modernization Scanner</h3><p>Point it at a legacy .NET solution and get a <b>readiness score</b> with the blockers that matter, in console, Markdown, and JSON reports.</p><span class="tag">Shipping next</span><br><a class="more" href="https://github.com/rthatipelli" target="_blank" rel="noopener noreferrer">Follow on GitHub &rarr;</a></article>
+      <article class="panel"><h3>Azure ADR Copilot</h3><p>Architecture decisions, written down properly — options, trade-offs and the &ldquo;why&rdquo;, scored and recorded in minutes.</p><span class="tag">In the lab</span><br><a class="more" href="https://github.com/rthatipelli" target="_blank" rel="noopener noreferrer">Follow on GitHub &rarr;</a></article>
+      <article class="panel"><h3>Azure WAF Scorecard</h3><p>A Well-Architected Framework scorecard for real systems — reliability, security, cost and operations, scored plainly.</p><span class="tag">Planned</span><br><a class="more" href="https://tools.heytrc.com/" target="_blank" rel="noopener noreferrer">Tools hub &rarr;</a></article>
     </div>
   </section>
 
@@ -221,16 +261,16 @@ footer{border-top:1px solid rgba(255,255,255,.09);padding:34px 0 46px;color:var(
     <span class="kicker">Say Hello</span>
     <div class="sec-row"><h2>Let&rsquo;s talk architecture.</h2></div>
     <div class="grid3">
-      <a class="panel" href="https://www.linkedin.com/in/rajtrc/"><h3>LinkedIn</h3><p>in/rajtrc</p></a>
-      <a class="panel" href="https://github.com/rthatipelli"><h3>GitHub</h3><p>@rthatipelli</p></a>
-      <a class="panel" href="https://personal.heytrc.com/"><h3>Personal</h3><p>personal.heytrc.com</p></a>
+      <a class="panel" href="https://www.linkedin.com/in/rajtrc/" target="_blank" rel="noopener noreferrer"><h3>LinkedIn</h3><p>in/rajtrc</p></a>
+      <a class="panel" href="https://github.com/rthatipelli" target="_blank" rel="noopener noreferrer"><h3>GitHub</h3><p>@rthatipelli</p></a>
+      <a class="panel" href="https://personal.heytrc.com/" target="_blank" rel="noopener noreferrer"><h3>Personal</h3><p>personal.heytrc.com</p></a>
     </div>
   </section>
 </main>
 
 <footer><div class="wrap foot">
   <span>&copy; 2026 Rajachandra Thatipelli &middot; Pennsylvania, United States &middot; Built in public, one tool at a time.</span>
-  <span><a href="https://www.linkedin.com/in/rajtrc/">LinkedIn</a> &middot; <a href="https://github.com/rthatipelli">GitHub</a> &middot; <a href="https://tools.heytrc.com/">Tools</a> &middot; <a href="https://personal.heytrc.com/">Personal</a></span>
+  <span><a href="https://www.linkedin.com/in/rajtrc/" target="_blank" rel="noopener noreferrer">LinkedIn</a> &middot; <a href="https://github.com/rthatipelli" target="_blank" rel="noopener noreferrer">GitHub</a> &middot; <a href="https://tools.heytrc.com/" target="_blank" rel="noopener noreferrer">Tools</a> &middot; <a href="https://personal.heytrc.com/" target="_blank" rel="noopener noreferrer">Personal</a></span>
 </div></footer>
 </body>
 </html>
