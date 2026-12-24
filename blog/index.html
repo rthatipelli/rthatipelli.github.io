@@ -1,14 +1,86 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blog — TRC Blog</title><meta name="description" content="Blog — .NET, Azure and AI notes by Raj."><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#050405;color:#f7f4f2;font-family:Inter,ui-sans-system,system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;overflow-x:hidden;line-height:1.65}
-a{color:#ff8fa3}nav{position:sticky;top:0;z-index:10;display:flex;gap:.4rem;align-items:center;padding:.7rem 1rem;background:rgba(10,6,8,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.13);overflow-x:auto;white-space:nowrap}
-nav b{color:#fff;margin-right:.5rem}nav a{color:#f7f4f2;text-decoration:none;padding:.55rem .8rem;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}nav a:hover,nav a:focus-visible{background:rgba(193,18,47,.25);outline:2px solid #ff4d6d}
-main{max-width:880px;margin:0 auto;padding:2rem 1rem 4rem}h1{font-size:clamp(1.9rem,6vw,3rem);line-height:1.15}.sub{color:#c9c2c0}
-.card{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.13);border-radius:18px;padding:1.2rem;margin:1rem 0}.card h2{margin:.2rem 0}.meta{color:#9a9290;font-size:.92rem}
-.badge{display:inline-block;padding:.15rem .6rem;border-radius:999px;font-size:.8rem;font-weight:700}.live{background:#14532d;color:#bbf7d0}.scheduled{background:rgba(193,18,47,.3);color:#fecdd3}
-input,select{width:100%;padding:.8rem;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:#140a0d;color:#fff;min-height:44px;margin:.4rem 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}@media(max-width:640px){.grid{grid-template-columns:1fr}}
-article p{white-space:pre-wrap;overflow-wrap:anywhere}footer{border-top:1px solid rgba(255,255,255,.13);padding:1.5rem 1rem;text-align:center;color:#9a9290}
-.btn{display:inline-block;background:linear-gradient(180deg,#e01a3c,#8f0d24);color:#fff!important;text-decoration:none;padding:.7rem 1.1rem;border-radius:999px;min-height:44px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style></head><body><nav><b>TRC</b><a href="https://heytrc.com/">Home</a><a href="https://tools.heytrc.com/">Tools</a><a href="https://heytrc.com/">Professional</a><a href="https://personal.heytrc.com/">Personal</a><a href="https://github.com/rthatipelli">GitHub</a><a href="index.html">Blog</a></nav><main><h1 id="top">TRC Blog</h1><p class="sub">.NET, Azure and AI — practical notes, cross-posted with LinkedIn. Daily posts supported: one static file per post.</p>
-<div class="grid"><input id="q" type="search" placeholder="Search posts…" aria-label="Search posts"><select id="f" aria-label="Filter status"><option value="">All</option><option value="live">Live</option></select></div>
-<div id="list"><section class="card" data-title="a pipeline that only deploys is not ci/cd devops" data-status="live"><span class="badge live">LIVE</span> <span class="meta">Thu Dec 24, 2026 · DevOps</span><h2><a href="posts/quality-gates-pipeline.html">A pipeline that only deploys is not CI/CD</a></h2><img src="assets/quality-gates.png" alt="Quality gates pipeline post card" style="width:100%;height:auto;border-radius:12px;margin:.5rem 0"><p>A pipeline that only deploys is not CI/CD. It is a faster way to ship risk.</p></section></div><p id="none" hidden>No posts match.</p>
-<script>const q=document.getElementById('q'),f=document.getElementById('f');function run(){let any=false;document.querySelectorAll('.card').forEach(c=>{const ok=c.dataset.title.includes(q.value.toLowerCase())&&(!f.value||c.dataset.status===f.value);c.style.display=ok?'':'none';any=any||ok});document.getElementById('none').hidden=any}q.oninput=run;f.onchange=run;</script></main><footer>TRC · Pennsylvania, United States · <a href="index.html">Blog</a> · <a href="feed.xml">RSS</a> · <a href="#top">Back to top</a></footer></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRC Blog — .NET, Azure and AI notes</title><meta name="description" content="Practical .NET, Azure and AI notes: quality gates, architecture decisions, modernization and tools built in public.">
+<link rel="stylesheet" href="assets/blog.css"></head><body id="top">
+<nav aria-label="Main"><span class="brand">TRC<span>.</span></span><a href="https://heytrc.com/">Home</a><a href="https://tools.heytrc.com/">Tools</a><a href="https://heytrc.com/">Professional</a><a href="https://personal.heytrc.com/">Personal</a><a href="https://github.com/rthatipelli">GitHub</a><a href="index.html" aria-current="page">Blog</a></nav>
+<header class="hero"><div class="wrap">
+<p class="eyebrow">TRC Blog · .NET · Azure · AI</p>
+<h1>Notes from building real systems.</h1>
+<p class="lede">Short, practical posts on quality gates, architecture decisions, legacy modernization and AI-assisted engineering. Every post starts as a sketch, gets approved, then lives here and on LinkedIn.</p>
+<div class="stats"><span><b>3×</b>posts a week</span><span><b>2 min</b>average read</span><span><b>1</b>live post</span><span><b>10</b>queued ideas</span></div>
+</div></header>
+<main class="wrap">
+<section class="featured" aria-label="Featured post">
+<img src="assets/quality-gates.png" alt="Quality gates pipeline post artwork">
+<div><span class="badge">LIVE · FEATURED</span><p class="meta">Thu Dec 24, 2026 · DevOps · 2 min read</p>
+<h2><a href="posts/quality-gates-pipeline.html" style="color:#fff;text-decoration:none">A pipeline that only deploys is not CI/CD</a></h2>
+<p>Good pipelines answer three questions before production: did the code pass quality gates, can we roll back in minutes, and will we know if it breaks?</p>
+<p><a class="btn" href="posts/quality-gates-pipeline.html">Read the post →</a> <a class="btn ghost" href="https://www.linkedin.com/feed/update/urn:li:activity:7541940655472930816/">Discuss on LinkedIn</a></p></div>
+</section>
+
+<div class="toolbar"><input id="q" type="search" placeholder="Search posts, topics, tools…" aria-label="Search posts"><span class="meta" id="count"></span></div>
+<div class="chips" role="group" aria-label="Filter by category">
+<button class="chip" data-cat="all" aria-pressed="true">All</button>
+<button class="chip" data-cat="devops" aria-pressed="false">DevOps</button>
+<button class="chip" data-cat="ai" aria-pressed="false">AI workflow</button>
+<button class="chip" data-cat="dotnet" aria-pressed="false">.NET code</button>
+<button class="chip" data-cat="architecture" aria-pressed="false">Architecture</button>
+<button class="chip" data-cat="modernization" aria-pressed="false">Modernization</button>
+</div>
+
+<section class="grid" id="grid">
+<article class="card" data-cat="devops" data-title="pipeline ci cd quality gates rollback observability devops">
+<img src="assets/quality-gates.png" alt="Quality gates artwork"><div class="body"><span class="badge">LIVE</span>
+<h3><a href="posts/quality-gates-pipeline.html">A pipeline that only deploys is not CI/CD</a></h3>
+<p>Speed without quality, rollback and observability answers is gambling with better tooling.</p>
+<p class="meta">Dec 24, 2026 · DevOps · 2 min read</p></div></article>
+
+<article class="card" data-cat="ai" data-title="ai output draft review own claude workflow">
+<img src="assets/post2-ai-draft.png" alt="AI output is a draft artwork"><div class="body"><span class="badge soon">COMING DEC 28</span>
+<h3>AI writes my first draft. I still own the final answer.</h3>
+<p>Design first, refactor with tests, prototype fast — and three non-negotiable rules.</p>
+<p class="meta">Dec 28, 2026 · AI workflow · 2 min read</p></div></article>
+
+<article class="card" data-cat="dotnet" data-title="try catch exception handler problemdetails aspnet core">
+<img src="assets/post3-exception-handler.png" alt="Exception handler code artwork"><div class="body"><span class="badge soon">COMING DEC 30</span>
+<h3>Stop writing try-catch everywhere</h3>
+<p>IExceptionHandler plus ProblemDetails: one central place, consistent errors, no leaks.</p>
+<p class="meta">Dec 30, 2026 · .NET code · 3 min read</p></div></article>
+
+<article class="card" data-cat="ai architecture" data-title="genai agent agentic ai difference">
+<img src="assets/post4-genai-vs-agent.png" alt="GenAI versus agent versus agentic artwork"><div class="body"><span class="badge soon">COMING JAN 1</span>
+<h3>GenAI vs AI agent vs agentic AI</h3>
+<p>Create, act, achieve — the difference changes how you build them in .NET.</p>
+<p class="meta">Jan 1, 2027 · AI explainer · 3 min read</p></div></article>
+
+<article class="card" data-cat="modernization dotnet" data-title="dotnet 8 9 end support secure upgrade">
+<div class="body"><span class="badge soon">COMING JAN 4</span>
+<h3>“It still works” does not mean “it is secure”</h3>
+<p>.NET 8 and 9 reached end of support. The upgrade checklist I would run first.</p>
+<p class="meta">Jan 4, 2027 · Modernization · 3 min read</p></div></article>
+
+<article class="card" data-cat="architecture" data-title="adr architecture decision record why">
+<div class="body"><span class="badge soon">COMING JAN 11</span>
+<h3>Record why, not only what</h3>
+<p>Architecture Decision Records: context, options, decision, consequences — one page.</p>
+<p class="meta">Jan 11, 2027 · Architecture · 2 min read</p></div></article>
+</section>
+<p id="none" hidden>No posts match. Try another search or category.</p>
+
+<section class="author"><div class="avatar" aria-hidden="true">RT</div>
+<h2 style="font-size:1.5rem">Written by Raj</h2>
+<p>Senior Lead working in .NET and Azure on insurance platforms, building practical tools in public at <a href="https://tools.heytrc.com/">tools.heytrc.com</a>. Pennsylvania, United States.</p>
+<p><a href="https://www.linkedin.com/in/rajtrc/">LinkedIn</a> · <a href="https://github.com/rthatipelli">GitHub</a> · <a href="feed.xml">RSS feed</a></p></section>
+
+<section class="newsletter"><p class="eyebrow">Coming soon</p><h2 style="font-size:1.6rem">One useful note, three times a week.</h2>
+<p>No email collection yet — follow the RSS feed or LinkedIn for now. A newsletter starts only when there is a list worth sending to.</p>
+<p><a class="btn ghost" href="feed.xml">Subscribe by RSS</a></p></section>
+</main>
+<footer>TRC · Pennsylvania, United States · <a href="index.html">Blog</a> · <a href="feed.xml">RSS</a> · <a href="#top">Back to top ↑</a></footer>
+<script>
+const q=document.getElementById('q'),cards=[...document.querySelectorAll('.card')],count=document.getElementById('count'),none=document.getElementById('none');
+let cat='all';
+function run(){let n=0;cards.forEach(c=>{const ok=(cat==='all'||c.dataset.cat.split(' ').includes(cat))&&c.dataset.title.includes(q.value.trim().toLowerCase());c.style.display=ok?'':'none';if(ok)n++});count.textContent=n+' post'+(n===1?'':'s');none.hidden=n>0}
+q.addEventListener('input',run);
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');cat=b.dataset.cat;run()}));
+run();
+</script></body></html>
