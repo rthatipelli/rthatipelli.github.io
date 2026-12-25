@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Log the reason — TRC Blog</title>
+<meta name="description" content="A log that only says error occurred does not help. Three things I want in an error log: what step failed, which record or request, and what the result was.">
+<link rel="stylesheet" href="../assets/blog.css"></head><body id="top">
+<div class="progress" id="progress" aria-hidden="true"></div>
+<nav aria-label="Main"><span class="brand">TRC<span>.</span></span><a href="https://heytrc.com/">Home</a><a href="https://tools.heytrc.com/">Tools</a><a href="https://heytrc.com/">Professional</a><a href="https://personal.heytrc.com/">Personal</a><a href="https://github.com/rthatipelli">GitHub</a><a href="../index.html" aria-current="page">Blog</a></nav>
+<main class="wrap"><article>
+<p><a href="../index.html">← All posts</a></p>
+<span class="badge">LIVE</span> <span class="meta">Dec 25, 2026 · Logging · 3 min read · by Raj</span>
+<h1>Log the reason</h1>
+<p class="lede">A log that only says "error occurred" does not help me. I still do not know what failed, or for whom.</p>
+<img class="heroimg" src="../assets/log-the-reason.svg" alt="Log the reason. What step failed, which record or request, what the result was. No secrets, no personal data.">
+<p>When something breaks, the log is usually the first place I go. Too often, it tells me an error happened — and almost nothing else. Then the real debugging starts from zero: Which step? Which record? Did it save half the work, or none of it?</p>
+<p>Good logs answer simple questions. They do not need to be long. They need to be useful to the person reading them later, under pressure, possibly at night.</p>
+<div class="checklist"><strong>3 things I want in an error log</strong><ul>
+<li>What step failed</li>
+<li>Which record or request it was</li>
+<li>What the result was</li></ul></div>
+<h2>1. What step failed</h2>
+<p>"Processing failed" is too wide. Reading the file, validating the data, saving to the database, and sending the response are different steps with different fixes. Naming the step turns a mystery into a place to look. It also tells me whether the same failure is happening for everyone or only in one path.</p>
+<h2>2. Which record or request it was</h2>
+<p>An ID I can search for is worth more than a paragraph of description. A request ID, a record ID, a correlation ID that ties the log lines of one request together — any of these lets me follow one case from start to failure instead of guessing which lines belong together.</p>
+<pre><code>// Weak: tells me almost nothing
+Log.Error("Error occurred");
+
+// Better: step, ID, and result — no secrets
+Log.Error(
+  "Save failed. Step={Step} RecordId={RecordId} Result={Result}",
+  "SaveOrder", recordId, "Not saved");</code></pre>
+<h2>3. What the result was</h2>
+<p>Did it retry? Did it save part of the work? Did the user see an error, or did the system recover on its own? The result decides my next move. "Failed and nothing was saved" is a very different morning from "failed after saving, response not sent."</p>
+<p class="pull">A log should save debugging time. Not create one more mystery.</p>
+<h2>What I never log</h2>
+<p>No passwords. No secrets. No personal data. IDs and step names give me what I need to debug. Secrets and personal data in logs only create a second problem — one that stays in files and backups long after the bug is fixed.</p>
+<div class="callout"><strong>Try this:</strong> pick one error log line in your code and ask three questions — what step, which record or request, what result? If the line answers none of them, add the missing pieces. Small change, big difference the next time it fires.</div>
+<p>What is missing most in your logs — the step, the ID, or the result?</p>
+<p class="meta">#DotNet #Logging #SoftwareEngineering</p>
+<p><a class="btn ghost" href="https://www.linkedin.com/in/rajtrc/">Raj on LinkedIn</a>
+<a class="btn ghost" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fheytrc.com%2Fblog%2Fposts%2Flog-the-reason.html">Share on LinkedIn</a></p>
+
+<section class="author"><div class="avatar" aria-hidden="true">RT</div>
+<h2 style="font-size:1.4rem">Written by Raj</h2>
+<p>Senior Lead working in .NET, building practical tools at <a href="https://tools.heytrc.com/">tools.heytrc.com</a>.</p></section>
+
+<h2>Related posts</h2>
+<section class="related">
+<article class="card"><img src="../assets/quality-gates.png" alt="Quality gates artwork"><div class="body"><span class="badge">LIVE</span><h3><a href="quality-gates-pipeline.html">A pipeline that only deploys is not CI/CD</a></h3><p class="meta">Dec 24, 2026 · DevOps · 2 min</p></div></article>
+</section>
+
+<nav class="prevnext" aria-label="Post navigation" style="position:static;background:none;border:0;overflow:visible;white-space:normal;padding:0">
+<a href="quality-gates-pipeline.html">← Previous<br><strong>A pipeline that only deploys is not CI/CD</strong></a>
+<a href="../index.html" style="text-align:right">All posts →<br><strong>TRC Blog</strong></a>
+</nav>
+</article></main>
+<footer>TRC · Pennsylvania, United States · <a href="../index.html">Blog</a> · <a href="../feed.xml">RSS</a> · <a href="#top">Back to top ↑</a></footer>
+<script>
+const bar=document.getElementById('progress');
+addEventListener('scroll',()=>{const h=document.documentElement;const max=h.scrollHeight-h.clientHeight;bar.style.width=(max>0?(h.scrollTop/max)*100:0)+'%'},{passive:true});
+</script></body></html>

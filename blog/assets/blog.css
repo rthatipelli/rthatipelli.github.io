@@ -47,4 +47,5 @@ pre{background:#0d0a12;border:1px solid rgba(255,255,255,.14);border-radius:16px
 @media(max-width:900px){.featured{grid-template-columns:1fr}.grid,.related{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.grid,.related,.prevnext,.toolbar{grid-template-columns:1fr}h1{max-width:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media(max-width:620px){nav{flex-wrap:wrap;overflow-x:visible;white-space:normal}nav a{padding:.45rem .6rem}}
+
+@media(max-width:620px){nav{flex-wrap:wrap;overflow:visible;white-space:normal;padding:.5rem .8rem;gap:.2rem}nav a{padding:.4rem .6rem}}

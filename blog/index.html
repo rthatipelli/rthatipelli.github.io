@@ -5,22 +5,23 @@
 <header class="hero"><div class="wrap">
 <p class="eyebrow">TRC Blog · .NET · Azure · AI</p>
 <h1>Notes from building real systems.</h1>
-<p class="lede">Short, practical posts on quality gates, architecture decisions, legacy modernization and AI-assisted engineering. .NET, Azure, and AI — practical notes from real systems.</p>
-<div class="stats"><span><b>3×</b>posts a week</span><span><b>2 min</b>average read</span><span><b>1</b>live post</span><span><b>10</b>queued ideas</span></div>
+<p class="lede">.NET, Azure, and AI — practical notes from real systems.</p>
+<div class="stats"><span><b>3×</b>posts a week</span><span><b>2 min</b>average read</span><span><b>2</b>live posts</span><span><b>10</b>queued ideas</span></div>
 </div></header>
 <main class="wrap">
 <section class="featured" aria-label="Featured post">
-<img src="assets/quality-gates.png" alt="Quality gates pipeline post artwork">
-<div><span class="badge">LIVE · FEATURED</span><p class="meta">Thu Dec 24, 2026 · DevOps · 2 min read</p>
-<h2><a href="posts/quality-gates-pipeline.html" style="color:#fff;text-decoration:none">A pipeline that only deploys is not CI/CD</a></h2>
-<p>Good pipelines answer three questions before production: did the code pass quality gates, can we roll back in minutes, and will we know if it breaks?</p>
-<p><a class="btn" href="posts/quality-gates-pipeline.html">Read the post →</a> <a class="btn ghost" href="https://www.linkedin.com/feed/update/urn:li:activity:7541940655472930816/">Discuss on LinkedIn</a></p></div>
+<img src="assets/log-the-reason.svg" alt="Log the reason. Logging post artwork">
+<div><span class="badge">LIVE · FEATURED</span><p class="meta">Dec 25, 2026 · Logging · 3 min read</p>
+<h2><a href="posts/log-the-reason.html" style="color:#fff;text-decoration:none">Log the reason</a></h2>
+<p>A log that only says "error occurred" does not help. What step, which record, what result.</p>
+<p><a class="btn" href="posts/log-the-reason.html">Read the post →</a></p></div>
 </section>
 
 <div class="toolbar"><input id="q" type="search" placeholder="Search posts, topics, tools…" aria-label="Search posts"><span class="meta" id="count"></span></div>
 <div class="chips" role="group" aria-label="Filter by category">
 <button class="chip" data-cat="all" aria-pressed="true">All</button>
 <button class="chip" data-cat="devops" aria-pressed="false">DevOps</button>
+<button class="chip" data-cat="logging" aria-pressed="false">Logging</button>
 <button class="chip" data-cat="ai" aria-pressed="false">AI workflow</button>
 <button class="chip" data-cat="dotnet" aria-pressed="false">.NET code</button>
 <button class="chip" data-cat="architecture" aria-pressed="false">Architecture</button>
@@ -28,6 +29,12 @@
 </div>
 
 <section class="grid" id="grid">
+<article class="card" data-cat="dotnet logging" data-title="log the reason logging error step record request result debugging">
+<img src="assets/log-the-reason.svg" alt="Log the reason artwork"><div class="body"><span class="badge">LIVE</span>
+<h3><a href="posts/log-the-reason.html">Log the reason</a></h3>
+<p>What step failed, which record or request, what the result was. No secrets, no personal data.</p>
+<p class="meta">Dec 25, 2026 · Logging · 3 min read</p></div></article>
+
 <article class="card" data-cat="devops" data-title="pipeline ci cd quality gates rollback observability devops">
 <img src="assets/quality-gates.png" alt="Quality gates artwork"><div class="body"><span class="badge">LIVE</span>
 <h3><a href="posts/quality-gates-pipeline.html">A pipeline that only deploys is not CI/CD</a></h3>
